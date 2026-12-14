@@ -1,0 +1,1 @@
+<c:choose><c:when test="${authPage eq 'true'}"></div><p class="auth-footer">eBankDB · Academic banking demonstration</p></main></div></c:when><c:otherwise><footer class="footer">eBankDB <span>Academic banking demonstration · Not a real banking service</span></footer></main></div></div></c:otherwise></c:choose></body></html>

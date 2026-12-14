@@ -1,0 +1,48 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Smart Tomcat
+.smarttomcat/
+
+# Maven build artifacts
+target/
+*.class
+*.war
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.local
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+setenv.bat
+setenv.sh
+
+# Tomcat runtime directories
+/apache-tomcat-*/logs/
+/apache-tomcat-*/temp/
+/apache-tomcat-*/work/
+/apache-tomcat-*/webapps/
+/apache-tomcat-*/conf/Catalina/
+
+# Runtime files
+*.log
+*.pid
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Preserve bundled Tomcat JAR libraries
+!/apache-tomcat-*/bin/*.jar
+!/apache-tomcat-*/lib/*.jar

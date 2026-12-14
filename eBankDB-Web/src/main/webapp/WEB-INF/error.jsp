@@ -1,0 +1,3 @@
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" isErrorPage="true" %>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Request could not be completed | eBankDB</title><link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css"></head><body><main class="error-page panel"><span class="eyebrow">eBankDB</span><h1>Request could not be completed</h1><p>The request may be invalid, unavailable or not permitted. Return to the login page or your dashboard and try again.</p>
+<div class="actions"><a class="btn primary" href="${pageContext.request.contextPath}/login.jsp">Sign in</a></div></main></body></html>

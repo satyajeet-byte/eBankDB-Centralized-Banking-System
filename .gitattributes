@@ -1,0 +1,30 @@
+# Automatically normalize text files
+* text=auto
+
+# Unix shell scripts
+*.sh text eol=lf
+
+# Windows scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Source code and documentation
+*.java text eol=lf
+*.jsp text eol=lf
+*.jspf text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.sql text eol=lf
+*.xml text eol=lf
+*.md text eol=lf
+
+# Binary files
+*.jar binary
+*.war binary
+*.zip binary
+*.gz binary
+*.png binary
+*.jpg binary
+*.ico binary
+*.exe binary
+*.dll binary
