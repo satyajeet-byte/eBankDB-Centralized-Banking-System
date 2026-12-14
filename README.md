@@ -10,6 +10,7 @@ Developed as an academic DBMS project. This is a locally hosted **web applicatio
 - [Technology stack](#technology-stack)
 - [Project structure](#project-structure)
 - [Getting started](#getting-started)
+- [One-command Windows launcher](#one-command-windows-launcher)
 - [Demo accounts and usage](#demo-accounts-and-usage)
 - [Database design](#database-design)
 - [Validation and security](#validation-and-security)
@@ -58,6 +59,7 @@ No Node.js, npm, external frontend framework or separate frontend build is requi
 <repository-root>/                     # named Project on the developer's machine
 ├── README.md
 ├── TOMCAT.md
+├── run-ebankdb.ps1                    # Windows launcher for bundled Tomcat
 ├── .gitignore
 ├── apache-tomcat-10.1.52/             # optional bundled Apache distribution
 │   ├── bin/
@@ -204,6 +206,8 @@ Use the administrator only for schema installation and maintenance. An existing 
 
 ### 5. Configure database environment variables
 
+> Windows users using the [one-command launcher](#one-command-windows-launcher) can skip this manual configuration and the manual JDBC check (step 7). The launcher prompts for credentials and checks the connection itself. It also builds automatically when Maven is on PATH; IntelliJ-only users must complete step 6 first.
+
 | Variable | Example / description |
 | --- | --- |
 | `EBANK_DB_URL` | `jdbc:mysql://localhost:3306/eBankDB` |
@@ -266,12 +270,43 @@ Expected result: `Database connected successfully!`
 
 ### 8. Deploy and open eBankDB
 
-Return to the outer repository root (`cd ..` if you are still in `eBankDB-Web/`). Follow **[TOMCAT.md — Complete Tomcat setup and deployment guide](TOMCAT.md)**. First select either the bundled server or a separately downloaded Tomcat 10.1.x. Then select one of the two launch methods:
+Return to the outer repository root (`cd ..` if you are still in `eBankDB-Web/`). Choose the Windows launcher below, or follow **[TOMCAT.md — Complete Tomcat setup and deployment guide](TOMCAT.md)** for manual deployment with the bundled server or your own patched Tomcat 10.1.x, including IntelliJ Smart Tomcat and Linux/macOS instructions.
 
-- **Standalone Tomcat:** copy `eBankDB-Web/target/ebankdb.war` into Tomcat's `webapps/` directory and start the server with the configured environment variables. Recommended for reproducing deployment without an IDE.
-- **IntelliJ Smart Tomcat:** configure the Tomcat installation, deployment directory, module, context path and environment variables.
+## One-command Windows launcher
 
-Open <http://localhost:8080/ebankdb/>. If your configured context is `/ebankdb-web`, use <http://localhost:8080/ebankdb-web/> instead. The login page supports all three roles.
+`run-ebankdb.ps1` automates the local standalone deployment using the bundled Tomcat 10.1.52. It does not require Smart Tomcat or a separate Tomcat download. This bundled version is for historical local reproduction only; use a patched release through [TOMCAT.md](TOMCAT.md) for other deployment scenarios.
+
+**First-time setup:** install a JDK 17+, start MySQL, clone/extract the complete repository, and complete steps 3 and 4 above (initialize the database and prepare the application database account). The launcher never creates, resets or modifies the database schema or seed data. Stop any other Tomcat instance before starting it.
+
+From the **outer repository root** (the directory containing this README, `run-ebankdb.ps1` and both project folders), open Windows PowerShell and run:
+
+```powershell
+.\run-ebankdb.ps1
+```
+
+This builds the WAR with Maven on PATH, prompts for the JDBC URL, database username and password, tests JDBC using the packaged WAR, and starts the bundled Tomcat. Press Enter to accept the default URL and username (`ebank_app`), or enter your own values. The password is entered without echo and is not saved to a configuration file or passed as a command argument.
+
+**Using IntelliJ's bundled Maven instead?** Import the nested POM as described in step 2. Run **Maven > Lifecycle > clean**, then **verify**. From the outer root, launch the existing WAR:
+
+```powershell
+.\run-ebankdb.ps1 -SkipBuild
+```
+
+Rebuild the WAR after changing Java, JSP or other source files before using `-SkipBuild`. Alternatively, pass the full path of your Maven `bin/mvn.cmd` to `-MavenPath` if you want the launcher to build with Maven that is not on PATH.
+
+If PowerShell blocks the script, review the downloaded script first, then run it in a separate PowerShell process with a process-only policy:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\run-ebankdb.ps1
+```
+
+Append `-SkipBuild` to that command if you already built using IntelliJ. Do not change your machine-wide execution policy just for this project.
+
+After the console reports successful Tomcat startup, open **<http://127.0.0.1:8080/ebankdb/>**. Sign in with a demo account below. Press **Ctrl+C** in the launcher terminal to stop the server; do not start Smart Tomcat on the same port simultaneously.
+
+The script automatically resolves paths relative to its own location and uses the bundled server as `CATALINA_HOME`. Each launch creates a separate `CATALINA_BASE` under `.smarttomcat/standalone/`, copies the bundled configuration into it, and binds its server/connectors to loopback. It does not alter the original Tomcat distribution. Local logs remain in the printed runtime directory for troubleshooting; after stopping the server, old launcher-created directories under `.smarttomcat/standalone/` can be deleted. These files must remain ignored by Git. The launcher is intended for local academic use, not public hosting.
+
+For manual Smart Tomcat or WAR deployment, see [TOMCAT.md](TOMCAT.md). The manual context may be `/ebankdb` or `/ebankdb-web`, depending on your configuration.
 
 ## Demo accounts and usage
 
@@ -371,7 +406,9 @@ For an older installation that must retain data, back up the database and use `d
 | Symptom | Action |
 | --- | --- |
 | `mysql` not recognized | Add the MySQL `bin` directory to PATH, use its full executable path, or use Workbench |
-| `mvn` not recognized | Use IntelliJ bundled Maven or configure Maven PATH |
+| `mvn` not recognized | Use IntelliJ bundled Maven, then `run-ebankdb.ps1 -SkipBuild`, or configure Maven PATH |
+| Launcher reports port already in use | Stop the other Tomcat instance; check ports 8080 and 8005 |
+| Launcher reports missing WAR | Run Maven `clean verify` or omit `-SkipBuild` when Maven is on PATH |
 | JDBC connection fails | Check MySQL service, port, database name, credentials and variables in the current process |
 | Maven dependency/compilation error | Reload Maven; verify JDK and configured dependencies |
 | Tomcat Bootstrap class not found | Correct Tomcat installation path; see [TOMCAT.md](TOMCAT.md#troubleshooting) |
