@@ -426,6 +426,8 @@ Do not commit local IDE settings, Maven output, Tomcat logs/caches, deployed WAR
 
 ## Contributor
 
-**Satyajeet Singh** — [@satyajeet-byte](https://github.com/satyajeet-byte)
+- **Satyajeet Singh** — [@satyajeet-byte](https://github.com/satyajeet-byte)
+- **Parv Jain** - [@parvj9650](https://github.com/parvj9650)
+- **Rishi Sharma** - [@Rishi24466](https://github.com/Rishi-258)
 
-Academic DBMS project contributor. This documentation describes the revised eBankDB-Web implementation and local deployment workflow.
+This documentation describes the revised eBankDB-Web implementation and local deployment workflow.
