@@ -67,7 +67,7 @@ No Node.js, npm, external frontend framework or separate frontend build is requi
 │   ├── lib/
 │   ├── LICENSE
 │   ├── NOTICE
-│   └── ...                            # original distribution notices/docs
+│   └── ...                              # original distribution notices/docs
 └── eBankDB-Web/                       # Maven application root
     ├── pom.xml
     ├── database/
@@ -80,9 +80,6 @@ No Node.js, npm, external frontend framework or separate frontend build is requi
     │   └── demo_password_migration.sql
     ├── integration/                   # configuration examples
     ├── validation/                    # optional developer smoke checks
-    ├── BACKEND_INTEGRATION.md
-    ├── UI_CONTRACT.md
-    ├── VALIDATION.md
     └── src/main/
         ├── java/com/ebankdb/
         │   ├── config/                # JDBC configuration
