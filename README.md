@@ -67,7 +67,7 @@ No Node.js, npm, external frontend framework or separate frontend build is requi
 │   ├── lib/
 │   ├── LICENSE
 │   ├── NOTICE
-│   └── ...                              # original distribution notices/docs
+│   └── ...                            # original distribution notices/docs
 └── eBankDB-Web/                       # Maven application root
     ├── pom.xml
     ├── database/
